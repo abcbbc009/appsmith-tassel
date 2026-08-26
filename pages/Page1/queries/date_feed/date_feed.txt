@@ -1,0 +1,11 @@
+Select   --[date],
+         inv_no,
+         --dept,
+         --party_nm,
+         rtrim(item) As item,
+         qty,
+         rtrim(BatchNo) As BatchNo
+From     iiitem
+Where    party_nm Like 'hasmukh%' and Inv_Sr ='LABOUR JOB [ANNE-IV]' and
+         inv_no in ({{utils.rows.map(a=> a.invno).join(', ')}})
+Order By inv_no;

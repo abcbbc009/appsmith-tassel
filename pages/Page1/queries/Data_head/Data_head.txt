@@ -1,0 +1,14 @@
+Select   Distinct [date],
+                  rtrim(inv_no) as inv_no,
+                  dept,
+                  party_nm,
+                  rtrim([group]) As item,
+                  sum(qty) As qty,
+                  rtrim(i.BatchNo) As BatchNo
+From     IIITEM As i
+         Left Outer Join
+         IT_MAST As it
+         On i.u_fgname = it.it_name
+Where    party_nm Like 'hasmukh%' and u_tagcheck<>'Y'
+Group By [date], inv_no, dept, party_nm, BatchNo, it.[group]
+Order By [date], inv_no Desc;

@@ -1,0 +1,1 @@
+update iiitem set u_tagcheck='Y' where inv_no in ({{utils.rows.map(a=> a.invno).join(', ')}})

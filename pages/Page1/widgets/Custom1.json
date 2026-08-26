@@ -1,0 +1,77 @@
+{
+  "backgroundColor": "#FFFFFF",
+  "borderColor": "#E0DEDE",
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "borderWidth": "1",
+  "bottomRow": 16,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "defaultModel": "{ \"data\": \"{{date_feed.data}}\"}",
+  "dynamicBindingPathList": [
+    {
+      "key": "theme"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "defaultModel"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onPrint"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onResetClick"
+    },
+    {
+      "key": "onPrint"
+    }
+  ],
+  "events": [
+    "onResetClick",
+    "onPrint"
+  ],
+  "isCanvas": false,
+  "isLoading": false,
+  "isSearchWildcard": true,
+  "isVisible": true,
+  "key": "fodqd6jy1n",
+  "leftColumn": 12,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 96,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 23,
+  "mobileTopRow": 66,
+  "needsErrorInfo": false,
+  "onPrint": "{{updt_print_stat.run()}}",
+  "onResetClick": "{{showAlert('Successfully reset!!', '');}}",
+  "parentColumnSpace": 20.25,
+  "parentId": "0",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 64,
+  "srcDoc": {
+    "css": "body {\n  margin: 0;\n  font-family: \"Roboto\", Arial, sans-serif;\n  background: #fafbfc;\n}\n\n.barcodes-widget-wrap {\n  width: 100%;\n  padding-top: 20px;\n  box-sizing: border-box;\n}\n\n.print-btn-bar {\n  width: 100%;\n  display: flex;\n  justify-content: center;\n  margin-bottom: 14px;\n}\n\n.print-btn {\n  background: #274de6;\n  color: #fff;\n  font-size: 1.05rem;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  border: none;\n  border-radius: 6px;\n  padding: 9px 28px;\n  box-shadow: 0 1px 8px 0 #e3e6ff;\n  transition: background 0.2s;\n  cursor: pointer;\n}\n\n.print-btn:hover {\n  background: #182d72;\n}\n\n.label-stack {\n  display: flex;\n  flex-direction: row;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  align-items: flex-start;\n  width: 100%;\n  gap: 12px;\n  height: 100%;\n  overflow-y: auto;\n  /* 1.3mm = ~5px, applied as padding to the container for margin */\n  padding: 5px;\n  box-sizing: border-box;\n}\n\n.barcode-label {\n  width: 272px;\n  height: 181px;\n  box-sizing: border-box;\n  border: 1px dashed #d1d5db;\n  border-radius: 12px;\n  background: #fafbfc;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  padding: 14px 16px 8px 16px;\n  box-shadow: 0 2px 8px 0 #ddf3f9;\n  margin: 0;\n  page-break-inside: avoid;\n}\n\n.barcode-label .item {\n  font-size: 1.3rem;\n  font-weight: 700;\n  color: #292929;\n  margin-bottom: 7px;\n}\n\n.barcode-label .batch {\n  font-size: 1.04rem;\n  color: #555;\n  margin-bottom: 10px;\n}\n\n.barcode-label .barcode {\n  margin: 0 auto;\n  padding: 2px 0 0 0;\n  display: flex;\n  justify-content: center;\n}\n\n@media print {\n  .print-btn-bar, .print-btn {\n    display: none !important;\n  }\n  body {\n    background: #fff !important;\n    margin: 0;\n    padding: 0;\n  }\n  .barcodes-widget-wrap {\n    padding-top: 0 !important;\n  }\n  .label-stack {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: flex-start;\n    align-items: flex-start;\n    gap: 0px;\n    /* 1.3mm = ~5px, enforce margin from all sides */\n    padding: 5px !important;\n    margin: 0 !important;\n    width: 100vw;\n    min-width: 0;\n    max-width: 100vw;\n    box-sizing: border-box;\n  }\n  .barcode-label {\n    margin: 0 !important;\n    box-shadow: none !important;\n    page-break-inside: avoid !important;\n    break-inside: avoid !important;\n    background: #fff !important;\n    border: none !important;\n  }\n}",
+    "html": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap\" />\n<script src=\"https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js\"></script>\n<div id=\"root\"></div>",
+    "js": "function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }\nimport React, { useState, useEffect, useRef, useCallback } from 'https://cdn.jsdelivr.net/npm/react@18.2.0/+esm';\nimport ReactDOM from 'https://cdn.jsdelivr.net/npm/react-dom@18.2.0/+esm';\nfunction parseData(data) {\n  if (!data) return [];\n  if (typeof data === 'string') {\n    try {\n      return JSON.parse(data);\n    } catch {\n      return [];\n    }\n  }\n  if (Array.isArray(data)) return data;\n  return [];\n}\nfunction Barcode({\n  value,\n  options = {}\n}) {\n  const svgRef = useRef(null);\n  useEffect(() => {\n    if (svgRef.current && value && window.JsBarcode) {\n      try {\n        window.JsBarcode(svgRef.current, value, {\n          format: 'CODE128',\n          displayValue: true,\n          fontSize: 16,\n          height: 54,\n          width: 2.1,\n          margin: 2,\n          ...options\n        });\n      } catch (e) {}\n    }\n  }, [value, options]);\n  return /*#__PURE__*/React.createElement(\"svg\", {\n    className: \"barcode\",\n    ref: svgRef\n  });\n}\nfunction BarcodeLabel({\n  item,\n  batch,\n  inv_no\n}) {\n  return /*#__PURE__*/React.createElement(\"div\", {\n    className: \"barcode-label\"\n  }, /*#__PURE__*/React.createElement(\"div\", {\n    className: \"item\"\n  }, item), /*#__PURE__*/React.createElement(\"div\", {\n    className: \"batch\"\n  }, \"Batch: \", batch), /*#__PURE__*/React.createElement(Barcode, {\n    value: inv_no\n  }));\n}\nfunction App() {\n  const [modelData, setModelData] = useState(appsmith?.model?.data);\n  const [tagList, setTagList] = useState([]);\n\n  // Helper to always update tagList based on modelData\n  const refreshTags = useCallback(data => {\n    let dataset = parseData(data);\n    setTagList(Array.isArray(dataset) && dataset.length > 0 ? dataset.flatMap(row => {\n      const count = parseInt(row.qty, 10) > 0 ? parseInt(row.qty, 10) : 1;\n      return Array(count).fill().map(() => ({\n        inv_no: (row.inv_no || '').trim(),\n        item: row.item,\n        batch: row.BatchNo || row.Batchno || row.batchno || row.batch\n      }));\n    }) : []);\n  }, []);\n\n  // Initial render\n  useEffect(() => {\n    refreshTags(modelData);\n  }, [modelData, refreshTags]);\n\n  // Listen for data changes\n  useEffect(() => {\n    const unsub = appsmith.onModelChange(model => {\n      setModelData(model.data);\n      refreshTags(model.data);\n    });\n    return () => {\n      if (typeof unsub === 'function') unsub();\n    };\n  }, [refreshTags]);\n\n  // Action on print: first run SQL query, then print\n  const onPrint = useCallback(() => {\n    // this will trigger 'onPrint' event to Appsmith, where you should run the SQL query!\n    appsmith.triggerEvent('onPrint');\n\n    // Delay print to let Appsmith update data from SQL\n    setTimeout(() => {\n      window.print();\n    }, 1200); // 1.2s is enough for most SQL updates; adjust as needed\n  }, []);\n  return /*#__PURE__*/React.createElement(\"div\", {\n    className: \"barcodes-widget-wrap\"\n  }, /*#__PURE__*/React.createElement(\"div\", {\n    className: \"print-btn-bar\"\n  }, /*#__PURE__*/React.createElement(\"button\", {\n    className: \"print-btn\",\n    onClick: onPrint,\n    title: \"Print Labels\"\n  }, \"\\uD83D\\uDDA8\\uFE0F Print Labels\")), /*#__PURE__*/React.createElement(\"div\", {\n    className: \"label-stack\"\n  }, tagList.length === 0 ? /*#__PURE__*/React.createElement(\"div\", {\n    style: {\n      padding: 24,\n      textAlign: 'center',\n      color: '#888'\n    }\n  }, \"No tags to display\") : tagList.map((tag, i) => /*#__PURE__*/React.createElement(BarcodeLabel, _extends({\n    key: i + tag.inv_no + tag.batch\n  }, tag)))));\n}\nappsmith.onReady(() => {\n  ReactDOM.render(/*#__PURE__*/React.createElement(App, null), document.getElementById('root'));\n});"
+  },
+  "theme": "{{appsmith.theme}}",
+  "topRow": 0,
+  "type": "CUSTOM_WIDGET",
+  "uncompiledSrcDoc": {
+    "css": "body {\n  margin: 0;\n  font-family: 'Roboto', Arial, sans-serif;\n  background: #fafbfc;\n}\n\n.barcodes-widget-wrap {\n  width: 100%;\n  padding-top: 20px;\n  box-sizing: border-box;\n}\n.print-btn-bar {\n  width:100%;\n  display: flex;\n  justify-content: center;\n  margin-bottom: 14px;\n}\n.print-btn {\n  background: #274de6;\n  color: #fff;\n  font-size: 1.05rem;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  border: none;\n  border-radius: 6px;\n  padding: 9px 28px;\n  box-shadow: 0 1px 8px 0 #e3e6ff;\n  transition: background 0.2s;\n  cursor: pointer;\n}\n.print-btn:hover {\n  background: #182d72;\n}\n\n.label-stack {\n  display: flex;\n  flex-direction: row;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  align-items: flex-start;\n  width: 100%;\n  gap: 12px;\n  height: 100%;\n  overflow-y: auto;\n  /* 1.3mm = ~5px, applied as padding to the container for margin */\n  padding: 5px;\n  box-sizing: border-box;\n}\n\n.barcode-label {\n  width: 272px;\n  height: 181px;\n  box-sizing: border-box;\n  border: 1px dashed #d1d5db;\n  border-radius: 12px;\n  background: #fafbfc;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  padding: 14px 16px 8px 16px;\n  box-shadow: 0 2px 8px 0 #ddf3f9;\n  margin: 0;\n  page-break-inside: avoid;\n}\n\n.barcode-label .item {\n  font-size: 1.3rem;\n  font-weight: 700;\n  color: #292929;\n  margin-bottom: 7px;\n}\n\n.barcode-label .batch {\n  font-size: 1.04rem;\n  color: #555;\n  margin-bottom: 10px;\n}\n\n.barcode-label .barcode {\n  margin: 0 auto;\n  padding: 2px 0 0 0;\n  display: flex;\n  justify-content: center;\n}\n\n@media print {\n  .print-btn-bar, .print-btn { display: none !important; }\n  body {\n    background: #fff !important;\n    margin: 0;\n    padding: 0;\n  }\n  .barcodes-widget-wrap {\n    padding-top: 0 !important;\n  }\n  .label-stack {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: flex-start;\n    align-items: flex-start;\n    gap: 0px;\n    /* 1.3mm = ~5px, enforce margin from all sides */\n    padding: 5px !important;\n    margin: 0 !important;\n    width: 100vw;\n    min-width: 0;\n    max-width: 100vw;\n    box-sizing: border-box;\n  }\n  .barcode-label {\n    margin: 0 !important;\n    box-shadow: none !important;\n    page-break-inside: avoid !important;\n    break-inside: avoid !important;\n    background: #fff !important;\n    border: none !important;\n  }\n}\n",
+    "html": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap\" />\n<script src=\"https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js\"></script>\n<div id=\"root\"></div>",
+    "js": "import React, { useState, useEffect, useRef, useCallback } from 'https://cdn.jsdelivr.net/npm/react@18.2.0/+esm';\nimport ReactDOM from 'https://cdn.jsdelivr.net/npm/react-dom@18.2.0/+esm';\n\nfunction parseData(data) {\n  if (!data) return [];\n  if (typeof data === 'string') {\n    try { return JSON.parse(data); } catch { return []; }\n  }\n  if (Array.isArray(data)) return data;\n  return [];\n}\n\nfunction Barcode({ value, options = {} }) {\n  const svgRef = useRef(null);\n  useEffect(() => {\n    if (svgRef.current && value && window.JsBarcode) {\n      try {\n        window.JsBarcode(svgRef.current, value, {\n          format: 'CODE128',\n          displayValue: true,\n          fontSize: 16,\n          height: 54,\n          width: 2.1,\n          margin: 2,\n          ...options,\n        });\n      } catch (e) {}\n    }\n  }, [value, options]);\n  return <svg className=\"barcode\" ref={svgRef} />;\n}\n\nfunction BarcodeLabel({ item, batch, inv_no }) {\n  return (\n    <div className=\"barcode-label\">\n      <div className=\"item\">{item}</div>\n      <div className=\"batch\">Batch: {batch}</div>\n      <Barcode value={inv_no} />\n    </div>\n  );\n}\n\nfunction App() {\n  const [modelData, setModelData] = useState(appsmith?.model?.data);\n  const [tagList, setTagList] = useState([]);\n\n  // Helper to always update tagList based on modelData\n  const refreshTags = useCallback((data) => {\n    let dataset = parseData(data);\n    setTagList(Array.isArray(dataset) && dataset.length > 0\n      ? dataset.flatMap((row) => {\n          const count = parseInt(row.qty, 10) > 0 ? parseInt(row.qty, 10) : 1;\n          return Array(count).fill().map(() => ({\n            inv_no: (row.inv_no || '').trim(),\n            item: row.item,\n            batch: row.BatchNo || row.Batchno || row.batchno || row.batch,\n          }));\n        })\n      : []);\n  }, []);\n\n  // Initial render\n  useEffect(() => {\n    refreshTags(modelData);\n  }, [modelData, refreshTags]);\n\n  // Listen for data changes\n  useEffect(() => {\n    const unsub = appsmith.onModelChange((model) => {\n      setModelData(model.data);\n      refreshTags(model.data);\n    });\n    return () => { if (typeof unsub === 'function') unsub(); };\n  }, [refreshTags]);\n\n  // Action on print: first run SQL query, then print\n  const onPrint = useCallback(() => {\n    // this will trigger 'onPrint' event to Appsmith, where you should run the SQL query!\n    appsmith.triggerEvent('onPrint');\n\n    // Delay print to let Appsmith update data from SQL\n    setTimeout(() => {\n      window.print();\n    }, 1200); // 1.2s is enough for most SQL updates; adjust as needed\n  }, []);\n\n  return (\n    <div className=\"barcodes-widget-wrap\">\n      <div className=\"print-btn-bar\">\n        <button className=\"print-btn\" onClick={onPrint} title=\"Print Labels\">\n          🖨️ Print Labels\n        </button>\n      </div>\n      <div className=\"label-stack\">\n        {tagList.length === 0 ? (\n          <div style={{ padding: 24, textAlign: 'center', color: '#888' }}>No tags to display</div>\n        ) : (\n          tagList.map((tag, i) => <BarcodeLabel key={i + tag.inv_no + tag.batch} {...tag} />)\n        )}\n      </div>\n    </div>\n  );\n}\n\nappsmith.onReady(() => {\n  ReactDOM.render(<App />, document.getElementById('root'));\n});\n"
+  },
+  "version": 1,
+  "widgetId": "85mv9s0ipk",
+  "widgetName": "Custom1"
+}
